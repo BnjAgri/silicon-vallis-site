@@ -63,6 +63,13 @@
   const siteHeader = document.querySelector(".js-site-header");
 
   if (siteHeader) {
+    const menuToggle = siteHeader.querySelector(".navbar-toggler");
+    const prestationsLink = siteHeader.querySelector('a[href$="#prestations"]');
+
+    prestationsLink?.addEventListener("click", () => {
+      if (menuToggle?.getAttribute("aria-expanded") === "true") menuToggle.click();
+    });
+
     const updateHeaderState = () => {
       const isScrolled = window.scrollY > 12;
       siteHeader.classList.toggle("is-scrolled", isScrolled);

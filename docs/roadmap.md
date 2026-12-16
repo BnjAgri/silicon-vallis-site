@@ -2,7 +2,7 @@
 
 Version initiale du 16 décembre 2026 · [Site public](https://silicon-vallis.fr/) · Emplacement prévu `docs/roadmap.md`
 
-**Prochain ticket — SV-00.** Le diagnostic initial porte sur les pages publiques et l’accueil sur ordinateur. Le dépôt, le mobile, les conditions d’hébergement et la réception des messages restent à vérifier.
+**Prochain jalon — Validation graphique de SV-01.** Examiner la navigation et le premier écran sur le serveur local avant le commit. Le choix du service et la validation de la boîte de réception restent à faire pour SV-02.
 
 ## 1. Objectif et décisions de départ
 
@@ -32,8 +32,8 @@ Tenir ce tableau à jour dans le même changement que le ticket. États possible
 
 | Ticket | Livrable | Prérequis | État |
 |---|---|---|---|
-| SV-00 | Inventaire du dépôt et état initial | Aucun | À faire |
-| SV-01 | Navigation et premier écran | 00 | À faire |
+| SV-00 | Inventaire du dépôt et état initial | Aucun | Terminé |
+| SV-01 | Navigation et premier écran | 00 | À valider |
 | SV-02 | Contact avec envoi direct | 00 | À faire |
 | SV-03 | Accueil et interventions ponctuelles | 01 | À faire |
 | SV-04 | Réalisations et étude de cas SVL | 00 | À faire |
@@ -62,30 +62,61 @@ Remplacer SV-XX par l’identifiant choisi. Viser un commit cohérent par ticket
 
 ### SV-00 — Établir le point de départ
 
-- [ ] Identifier branche, modifications locales, fichiers sources et générés, navigation partagée ou dupliquée, CSS, JavaScript, dépendances et ressources.
-- [ ] Relever les commandes réellement disponibles pour lancer, construire et tester le site. Identifier l’hébergeur, la branche publiée, la procédure de retour à la version précédente et les possibilités d’envoi de formulaire.
-- [ ] Cartographier les pages publiques, les liens externes, les paramètres de contact et l’ancre `#roi`. Vérifier notamment `/loc-vallis/`, `/realisations/`, `/qui-sommes-nous/`, `/contact/` et leurs variantes `index.html`.
-- [ ] Examiner à 375 et 1 440 px les pages principales. Conserver des captures de référence hors des fichiers publiés. Distinguer les défauts préexistants.
-- [ ] Inventorier logo, portrait, photo du Ventoux, captures publiques et captures d’administration anonymisées. Recenser ce qui manque.
+- [x] Identifier branche, modifications locales, fichiers sources et générés, navigation partagée ou dupliquée, CSS, JavaScript, dépendances et ressources.
+- [x] Relever les commandes réellement disponibles pour lancer, construire et tester le site. Identifier l’hébergeur, la branche publiée, la procédure de retour à la version précédente et les possibilités d’envoi de formulaire.
+- [x] Cartographier les pages publiques, les liens externes, les paramètres de contact et l’ancre `#roi`. Vérifier notamment `/loc-vallis/`, `/realisations/`, `/qui-sommes-nous/`, `/contact/` et leurs variantes `index.html`.
+- [x] Examiner à 375 et 1 440 px les pages principales. Conserver des captures de référence hors des fichiers publiés. Distinguer les défauts préexistants.
+- [x] Inventorier logo, portrait, photo du Ventoux, captures publiques et captures d’administration anonymisées. Recenser ce qui manque.
 
 **Livrable** — Compléter les lignes suivantes après inspection. Aucune modification visuelle.
 
 | Information | Résultat vérifié |
 |---|---|
-| Sources et fichiers communs | À relever |
-| Lancement et tests | À relever |
-| Hébergement, publication et retour arrière | À relever |
-| Solution de contact disponible | À relever |
-| Ressources manquantes et anomalies initiales | À relever |
+| Sources et fichiers communs | Inventaire initial sur `new_UI` à `bf786a6` (PR #11). Base locale actualisée sur `915e1f6` (PR #12). Six pages HTML éditées directement, sans fichiers générés suivis. Accueil multipage avec navigation vers les pages internes. En-tête, navigation, pied de page et bandeaux copiés dans les cinq pages internes. Toutes chargent `assets/styles.css` et `assets/main.js`. Les six pages chargent aussi Bootstrap 5.3.3 et Bootstrap Icons 1.11.3 via jsDelivr. Réutiliser les liens d’évitement, la grille Bootstrap, le menu repliable, l’accordéon Loc Vallis, les libellés de champs et les visuels existants. Le JS commun renseigne le millésime, gère les animations et prépare le courriel sur la page Contact. |
+| Lancement et tests | `python3 -m http.server 5173` depuis la racine. Aucune commande de build, installation de dépendances ou suite de tests déclarée. `node --check assets/main.js` réussi. Contrôles HTTP avec Python en local et `curl` en production, configuration et dernière construction Pages consultées avec `gh api`. Contrôles visuels en Chrome headless, émulation à 375 px et fenêtre à 1 440 px. |
+| Hébergement, publication et retour arrière | GitHub Pages publie automatiquement la racine de `main` via `pages-build-deployment`, sur `silicon-vallis.fr` (`CNAME`). Construction et déploiement réussis sur `915e1f6`. Les trois fichiers restaurés servis en production sont identiques au correctif testé. [Déploiement GitHub Pages](https://github.com/BnjAgri/silicon-vallis-site/actions/runs/49782330670). HTTPS répond, HTTP répond aussi sans redirection lors du contrôle et l’option HTTPS forcé est désactivée. GitHub Pages sert des fichiers statiques et ne fournit pas de traitement de formulaire côté serveur. En cas de retour arrière autorisé, préparer un commit de réversion des changements concernés (pour une fusion, vérifier le parent de `main` avant `git revert -m 1`), le valider puis l’intégrer à `main`. Contrôler ensuite le résultat du workflow et les URL publiques. Retour arrière documenté, sans essai réel. [Source de publication GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). |
+| Solution de contact disponible | L’accueil renvoie vers `/contact/`, qui prépare un `mailto:` avec un sujet fixe et requiert nom, courriel, activité et message. Le visiteur doit envoyer depuis son logiciel de messagerie. Aucun endpoint ni accusé de réception. Le préremplissage des anciens liens `activity` et `message` fonctionne à nouveau. Aucun message envoyé pendant l’audit. |
+| Ressources manquantes et anomalies initiales | Logo carré `logo_v2.jpg` (1024 × 1024) et symbole `favicon.svg`. Portraits `profil-bm.jpg` (955 × 960) et `profil bm_v2.jpg` (110 × 110, utilisé actuellement), à valider avant réemploi. Photo `ventoux-banner.png` (1536 × 1024, 3,5 Mio). Captures publiques `capture_locvallis.jpg` et `svl.jpg`, aperçu `smartphone.png` (1,9 Mio) et photo de Pernes. Aucun logo horizontal ni capture d’administration anonymisée identifiée dans les fichiers suivis. Les captures d’administration de SVL et de Loc Vallis restent à fournir pour SV-04 et SV-05. |
+
+#### Parcours vérifiés après la restauration
+
+- Les six pages du sitemap et leurs variantes `index.html` répondent en HTTP 200 en local et en production. Conserver notamment `/loc-vallis/`, `/realisations/`, `/qui-sommes-nous/`, `/contact/` et `/mentions-legales/`. Les liens internes utilisent souvent les variantes explicites `index.html`.
+- En production, à 375 et 1 440 px, l’accueil renvoie vers les pages internes, le menu mobile s’ouvre et l’accordéon Loc Vallis fonctionne. L’ancre `/loc-vallis/#roi` fait défiler la page jusqu’à l’exemple de rentabilité. Le préremplissage `activity` et `message` a été vérifié avec des données fictives. Conserver ces paramètres et la saisie manuelle en SV-02.
+- L’accueil, Loc Vallis et les réalisations renvoient au [Gîte Anglès](https://www.gite-angles.fr/). Réalisations renvoie aussi à [Spiruline Ventoux Luberon](https://www.spiruline-ventoux-luberon.fr/). Ces deux sites ont répondu en HTTPS lors de l’inventaire initial.
+- Les captures locales avant correction sont conservées dans `/tmp/silicon-vallis-sv00.SoASve/` et les captures de production après correction dans `/tmp/silicon-vallis-production.ZM4MvJ/`, hors dépôt. Les mentions légales ont été contrôlées par HTTP. Aucun appareil physique utilisé.
+
+#### Anomalies corrigées par la PR #12
+
+- La PR #11 avait réintroduit le thème sombre de la première version et supprimé les styles communs utilisés par les pages internes. La PR #12 restaure l’accueil multipage, la palette bleu, beige et vert, la photo du Ventoux, la lisibilité des menus et boutons observés et la déclaration du favicon. Le débordement de Qui sommes-nous constaté à 375 px n’a plus été reproduit.
+- Le retour du JavaScript commun rétablit le préremplissage du contact. Le formulaire factice de l’accueil a disparu avec la restauration de l’accueil multipage.
+
+#### Défauts résiduels et décisions
+
+- **SV-01** — Le logo carré occupe encore une place importante dans les bandeaux, surtout à 375 px. Harmoniser le menu et le premier écran, revoir le cadrage mobile du Ventoux et installer l’ancre Prestations prévue par le ticket.
+- **SV-02** — L’envoi dépend toujours d’un logiciel de messagerie. Le service d’envoi, la boîte destinataire et la réception restent à valider.
+- **SV-04 et SV-05** — Captures d’administration anonymisées à fournir. Les visuels lourds relevés dans l’inventaire restent à optimiser selon les pages concernées.
+- **SV-07** — Vérifier l’activation du HTTPS forcé et intégrer un contrôle complet du contraste à la recette. La vérification de restauration a porté sur la lisibilité des parcours aux deux largeurs testées.
+
+#### Décisions pour le contact
+
+| Option | Effort et limites |
+|---|---|
+| Conserver GitHub Pages et ajouter un service de formulaire tel que Formspree | Un formulaire HTML peut transmettre les champs à un endpoint externe sans logiciel de messagerie. Le forfait gratuit documenté permet 50 soumissions par mois, deux adresses liées et une fenêtre de consultation de 30 jours. Cette fenêtre ne constitue pas un délai d’effacement. Le prestataire reçoit les coordonnées et le message. Avant activation, valider le destinataire, le coût au-delà du quota, la conservation, la suppression, la notice de confidentialité et les réglages antispam. [Limites Formspree](https://help.formspree.io/articles/account-management/account-limits) · [Protection antispam](https://help.formspree.io/articles/troubleshooting/how-to-prevent-spam). |
+| Conserver GitHub Pages et déployer un endpoint indépendant | Par exemple, une fonction séparée sur Cloudflare peut valider la demande et appeler un service transactionnel. Prévoir validation serveur, limitation de débit, configuration d’origine, secrets côté serveur et suivi de la réception. Le quota de la fonction et le coût de l’envoi sont distincts. Aucun endpoint réutilisable n’a été identifié dans ce dépôt. [Tarification Cloudflare Workers](https://developers.cloudflare.com/workers/platform/pricing/). |
+| Changer d’hébergeur pour une fonction de formulaire intégrée | Possible avec Netlify Forms. Implique une migration de la publication et du domaine, ainsi que la vérification des quotas de l’offre choisie. À envisager si le changement d’hébergement est décidé. [Documentation Netlify Forms](https://docs.netlify.com/manage/forms/setup/). |
+
+**Décision à prendre pour SV-02** — Valider le service, la boîte destinataire et la politique de traitement des demandes. Le scénario le plus simple à évaluer avec l’hébergement actuel est un service de formulaire externe. La réception réelle, la possibilité de répondre au prospect et le comportement aux limites du service restent à tester avec des données fictives et un envoi autorisé. Aucun blocage pour SV-01. Confirmer l’activation du HTTPS forcé avant la publication SV-07.
 
 ### SV-01 — Navigation et premier écran
 
-- [ ] Afficher un logo horizontal lisible dans la navigation. À défaut, utiliser le symbole disponible et le nom en texte. Retirer le grand carré blanc du bandeau et les mentions au pluriel suggérant une équipe permanente.
-- [ ] Menu commun — **Prestations · Loc Vallis · Réalisations · Qui suis-je ? · Me contacter**. Le logo revient à l’accueil. Conserver un seul accès au contact dans le menu. Depuis une autre page, Prestations doit rejoindre la bonne section de l’accueil.
-- [ ] Conserver le Ventoux avec un voile assurant le contraste. Sur mobile, régler le cadrage et laisser les boutons passer à la ligne.
-- [ ] Intégrer le texte de référence ci-dessous. Prévoir une ancre fonctionnelle pour Prestations dès ce ticket, même si la section existante est remplacée au ticket 03.
+- [x] Afficher un logo horizontal lisible dans la navigation. À défaut, utiliser le symbole disponible et le nom en texte. Retirer le grand carré blanc du bandeau et les mentions au pluriel suggérant une équipe permanente.
+- [x] Menu commun — **Prestations · Loc Vallis · Réalisations · Qui suis-je ? · Me contacter**. Le logo revient à l’accueil. Conserver un seul accès au contact dans le menu. Depuis une autre page, Prestations doit rejoindre la bonne section de l’accueil.
+- [x] Conserver le Ventoux avec un voile assurant le contraste. Sur mobile, régler le cadrage et laisser les boutons passer à la ligne.
+- [x] Intégrer le texte de référence ci-dessous. Prévoir une ancre fonctionnelle pour Prestations dès ce ticket, même si la section existante est remplacée au ticket 03.
 
-> **Développeur web de proximité · Vaucluse**
+> **SILICON VALLIS**
+>
+> **Développeur web de proximité en Vaucluse**
 >
 > **Une idée ? On la code.**
 >
@@ -96,6 +127,10 @@ Remplacer SV-XX par l’identifiant choisi. Viser un commit cohérent par ticket
 Actions — **Parlons de votre projet** vers Contact et **Découvrir mes réalisations** vers Réalisations. Garder Loc Vallis accessible dans la navigation.
 
 **Recette** — Un seul H1 sur l’accueil. Offre et localisation lisibles sans interaction. Vérifier menu mobile, clavier, focus, contraste, retour à l’accueil et destinations depuis les pages internes.
+
+**État local —** Les six menus affichent `images/silicon-vallis-logo.webp` à 220 px sur mobile et 270 px sur ordinateur. Le WebP transparent de 600 × 198 px a été recadré à partir du fichier HD conservé et encodé sans perte après redimensionnement. Le premier écran affiche SILICON VALLIS au-dessus de la localisation et conserve sa composition. Sur mobile, le sommet du Ventoux apparaît au-dessus des textes et le voile s’assombrit derrière la copie. Les textes validés sont visibles dès le chargement. L’ancre `/#prestations` rejoint l’actuelle section Offres et pourra être reprise en SV-03. Les URL de « Qui suis-je ? » et les anciens liens de contact sont conservés.
+
+**Contrôles —** Chrome à 320, 375, 576, 768, 991, 992 et 1 440 px. Navigation commune sur les six pages, ouverture au clavier et focus visible sur mobile, ancre Prestations depuis l’accueil et une page interne, destinations des liens et absence de débordement horizontal. Les variantes `index.html`, l’ancre `#roi` et le préremplissage Contact ont été contrôlés en local avec des données fictives. Aucun test sur appareil physique ni en production. Logo chargé et dimensions vérifiées sur les six pages. Captures finales à 375 et 1 440 px dans `/tmp/silicon-vallis-sv01-final.zV6wfg/`. Validation graphique attendue sur [le serveur local](http://127.0.0.1:5173/).
 
 ### SV-02 — Permettre l’envoi direct d’une demande
 
@@ -252,7 +287,8 @@ Si l’économie après frais est nulle ou négative, afficher « L’investisse
 |---|---|---|
 | Logo définitif et portrait | 01, 06 | Identité textuelle et ressources existantes validées |
 | Numéro professionnel et destinataire du formulaire | 02 | Conserver le courriel public, ne pas inventer de numéro |
-| Conditions de l’hébergement et service d’envoi | 00, 02 | Comparer les possibilités existantes avant tout engagement payant |
+| Service d’envoi, quotas et traitement des demandes | 02 | GitHub Pages confirmé. Garder le lien courriel pendant le choix du service |
+| Redirection HTTP vers HTTPS | 07 | HTTPS répond. Vérifier la configuration et valider l’activation du HTTPS forcé avant publication |
 | Visuels d’administration diffusables | 04, 05 | Captures publiques et descriptions vérifiées |
 | Packs, coûts récurrents, calendriers et application mobile | 05 | Retirer les affirmations incertaines, confirmer avant publication |
 | Minimum de facturation et tarifs hors Loc Vallis | 03, 08 | Mention « sur devis » |
@@ -262,3 +298,7 @@ Si l’économie après frais est nulle ou négative, afficher « L’investisse
 | Date | Ticket | Changements et décisions | Contrôles et réserves | Suite |
 |---|---|---|---|---|
 | 16/12/2026 | Cadrage | Positionnement et parcours retenus | Audit du site public, dépôt et mobile à examiner | SV-00 |
+| 16/12/2026 | SV-00 | Inventaire de `new_UI` à `bf786a6`, publication GitHub Pages et solutions de contact documentées | Pages et variantes vérifiées en local et en production. Captures locales à 375 et 1 440 px. Service, destinataire et réception à valider en SV-02 | SV-01 |
+| 16/12/2026 | SV-00 | Incident de production corrigé par la [PR #12](https://github.com/BnjAgri/silicon-vallis-site/pull/12), puis intégration de `main` à `new_UI` | Déploiement `915e1f6` vérifié, fichiers publics identiques et parcours contrôlés à 375 et 1 440 px. Défauts résiduels consignés | SV-01 |
+| 16/12/2026 | SV-01 | Navigation commune, marque horizontale et premier écran Ventoux sur `new_UI` | Recette Chrome locale de 320 à 1 440 px, validation graphique en attente | Validation de SV-01 |
+| 16/12/2026 | SV-01 | Intégration du logo HD optimisé, signature SILICON VALLIS dans le premier écran et nouveau cadrage du Ventoux sur mobile | Recette Chrome de 320 à 1 440 px et captures à 375 et 1 440 px | Validation de SV-01 |

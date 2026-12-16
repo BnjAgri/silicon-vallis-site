@@ -5,7 +5,7 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
-		<title>Qui sommes-nous ? — Silicon Vallis</title>
+		<title>Qui suis-je ? — Silicon Vallis</title>
 		<meta
 			name="description"
 			content="Silicon Vallis (Vaucluse) : un profil terrain + rédaction + développement, au service de sites web pour convertir pour TPE locales et de la réservation directe pour gîtes (Loc Vallis)." />
@@ -17,7 +17,7 @@
 		<link rel="manifest" href="/site.webmanifest" />
 		<link rel="apple-touch-icon" href="/images/logo_v2.jpg" />
 
-		<meta property="og:title" content="Qui sommes-nous ? — Silicon Vallis" />
+		<meta property="og:title" content="Qui suis-je ? — Silicon Vallis" />
 		<meta property="og:description" content="Terrain, rédaction, développement : une approche locale et simple." />
 		<meta property="og:url" content="https://silicon-vallis.fr/qui-sommes-nous/" />
 		<meta property="og:site_name" content="Silicon Vallis" />
@@ -27,7 +27,7 @@
 		<meta property="og:image:alt" content="Silicon Vallis — Vaucluse" />
 
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content="Qui sommes-nous ? — Silicon Vallis" />
+		<meta name="twitter:title" content="Qui suis-je ? — Silicon Vallis" />
 		<meta name="twitter:description" content="Terrain, rédaction, développement : une approche locale et simple." />
 		<meta name="twitter:image" content="https://silicon-vallis.fr/images/ventoux-banner.png" />
 
@@ -37,7 +37,7 @@
 				"@graph": [
 					{
 						"@type": "WebPage",
-						"name": "Qui sommes-nous ? — Silicon Vallis",
+						"name": "Qui suis-je ? — Silicon Vallis",
 						"url": "https://silicon-vallis.fr/qui-sommes-nous/",
 						"isPartOf": { "@type": "WebSite", "name": "Silicon Vallis", "url": "https://silicon-vallis.fr/" }
 					},
@@ -69,14 +69,12 @@
 	<body>
 		<a class="skip-link" href="#contenu">Aller au contenu</a>
 
-		<!-- NAVBAR -->
 		<header class="sticky-top js-site-header">
-			<div class="navbar navbar-expand-sm navbar-light navbar-lewagon" aria-label="Navigation principale">
+			<nav class="navbar navbar-expand-lg navbar-lewagon" aria-label="Navigation principale">
 				<div class="container">
-					<a class="navbar-brand" href="../index.html" aria-label="Silicon Vallis (accueil)">
-						<img src="../images/logo_v2.jpg" alt="Silicon Vallis" width="140" height="34" decoding="async" />
+					<a class="navbar-brand" href="../" aria-label="Silicon Vallis (accueil)">
+						<img src="../images/silicon-vallis-logo.webp" alt="" width="600" height="198" />
 					</a>
-
 					<button
 						class="navbar-toggler"
 						type="button"
@@ -84,22 +82,20 @@
 						data-bs-target="#navbarSupportedContent"
 						aria-controls="navbarSupportedContent"
 						aria-expanded="false"
-						aria-label="Ouvrir le menu">
+						aria-label="Menu principal">
 						<span class="navbar-toggler-icon"></span>
 					</button>
-
 					<div class="collapse navbar-collapse" id="navbarSupportedContent">
-						<ul class="navbar-nav ms-auto">
-							<li class="nav-item"><a class="nav-link" href="../index.html">Accueil</a></li>
-							<li class="nav-item"><a class="nav-link" href="../loc-vallis/index.html">Loc Vallis</a></li>
-							<li class="nav-item"><a class="nav-link" href="../realisations/index.html">Réalisations</a></li>
-							<li class="nav-item"><a class="nav-link active" aria-current="page" href="./index.html">Qui sommes-nous ?</a></li>
-							<li class="nav-item"><a class="nav-link" href="../contact/index.html">Contact</a></li>
-							<li class="nav-item ms-sm-2"><a class="btn btn-flat" href="../contact/index.html">Me contacter</a></li>
+						<ul class="navbar-nav">
+							<li class="nav-item"><a class="nav-link" href="../#prestations">Prestations</a></li>
+							<li class="nav-item"><a class="nav-link" href="../loc-vallis/">Loc Vallis</a></li>
+							<li class="nav-item"><a class="nav-link" href="../realisations/">Réalisations</a></li>
+							<li class="nav-item"><a class="nav-link active" href="../qui-sommes-nous/" aria-current="page">Qui suis-je ?</a></li>
+							<li class="nav-item"><a class="nav-link nav-contact" href="../contact/">Me contacter</a></li>
 						</ul>
 					</div>
 				</div>
-			</div>
+			</nav>
 		</header>
 
 		<main id="contenu">
@@ -109,12 +105,9 @@
 				style="background-image: linear-gradient(rgba(var(--sv-ink-rgb),0.55), rgba(var(--sv-ink-rgb),0.55)), url('../images/ventoux-banner.png');">
 				<div class="container">
 					<div class="row align-items-center g-4">
-						<div class="col-lg-3">
-							<img class="banner-logo sv-reveal--hero" src="../images/logo_v2.jpg" alt="Silicon Vallis" width="220" height="56" decoding="async" />
-						</div>
 						<div class="col-lg-9">
 							<p class="text-uppercase small fw-semibold mb-2 sv-reveal--hero">Vaucluse • sites web pour convertir • réservation directe</p>
-							<h1 class="sv-reveal--hero">Qui sommes-nous ?</h1>
+							<h1 class="sv-reveal--hero">Qui suis-je ?</h1>
 							<h2 class="sv-reveal--hero">Terrain, rédaction, développement</h2>
 							<p class="sv-reveal--hero">Un seul objectif : des sites et des outils qui servent vraiment votre activité.</p>
 							<div class="d-flex gap-2 flex-wrap sv-reveal--hero">
@@ -226,7 +219,7 @@
 										</div>
 										<div class="col-12 col-md-9">
 											<p class="text-secondary">
-												Basés à <strong>Pernes-les-Fontaines</strong>, nous développons des applications web pour des projets et des entreprises du territoire. Travailler avec un développeur local, c’est pouvoir se rencontrer facilement, échanger autour du projet et ajuster les solutions au fil du temps.
+												Installé à <strong>Pernes-les-Fontaines</strong>, je développe des applications web pour des projets et des entreprises du territoire. Travailler avec un développeur local, c’est pouvoir se rencontrer facilement, échanger autour du projet et ajuster les solutions au fil du temps.
 											</p>
 
 											<p class="text-secondary">
@@ -248,7 +241,7 @@
 			<!-- MÉTHODE -->
 			<section class="py-5 sv-reveal-on-scroll">
 				<div class="container">
-					<h2 class="h3"><i class="bi bi-lightning-charge sv-section-icon" aria-hidden="true"></i>Notre approche</h2>
+					<h2 class="h3"><i class="bi bi-lightning-charge sv-section-icon" aria-hidden="true"></i>Mon approche</h2>
 
 					<div class="row g-3 mt-3" aria-label="Méthode">
 						<div class="col-12 col-sm-6 col-lg-3"><div class="card-category"><i class="bi bi-chat-square-text me-2" aria-hidden="true"></i>Écouter</div></div>
