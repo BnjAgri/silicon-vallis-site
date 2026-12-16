@@ -2,7 +2,7 @@
 
 Version initiale du 16 décembre 2026 · [Site public](https://silicon-vallis.fr/) · Emplacement prévu `docs/roadmap.md`
 
-**Prochain jalon — Validation de SV-02 avant commit.** La réception dans la boîte de contact est confirmée. Vérifier le Reply-To lors de la recette finale.
+**État du projet — SV-01 et SV-02 terminés et publiés.** La navigation, la charte et le contact direct sont en ligne depuis la [PR #13](https://github.com/BnjAgri/silicon-vallis-site/pull/13), au commit `bc6b5ce`. **Prochain ticket — SV-03**, reconstruction de l’accueil.
 
 ## 1. Objectif et décisions de départ
 
@@ -21,7 +21,7 @@ Obtenir des demandes qualifiées pour Loc Vallis et des missions de développeme
 
 - Conserver l’architecture et les conventions du dépôt. Réutiliser les composants, styles et outils disponibles. Éviter une migration de framework, un CMS ou une base de données pour cette refonte.
 - Écrire à la première personne, vouvoyer le lecteur. Employer « on » dans la signature. Remplacer le jargon commercial et technique par des actions observables.
-- Conserver le Ventoux, le bleu encre et le vert olive. Le beige minéral `#f4f0e7` est validé pour les fonds. Les cartes conservent le blanc chaud `#fffdf8`. Le sauge de la section Contact est conservé. Les actions principales de contact utilisent le vert olive uni.
+- Conserver le Ventoux, le bleu encre et le vert olive. Le beige minéral `#f4f0e7` est la teinte de fond définitive de la charte validée. Les cartes conservent le blanc chaud `#fffdf8`. Le sauge de la section Contact est conservé. Les actions principales de contact utilisent le vert olive uni.
 - Le cadre arrondi à pointillés olive est validé pour les grandes illustrations et captures. Laisser 24 px entre le cadre et le contenu qui le suit dans le même bloc, en tenant compte des gouttières existantes. Exclure les photos de bandeau, les logos, les pictogrammes et les petites images intégrées aux cartes. Alterner photographies, captures et textes. Réserver les cartes aux trois prestations.
 - Conserver les URL publiques et les liens entrants, y compris les ancres et les anciens liens de contact. Vérifier les chemins dans le dépôt avant de modifier les fichiers.
 - Distinguer une réalisation livrée, un exemple de besoin et une option sur devis. Ne publier aucun résultat commercial, prix, délai, témoignage ou numéro inventé.
@@ -34,8 +34,8 @@ Tenir ce tableau à jour dans le même changement que le ticket. États possible
 | Ticket | Livrable | Prérequis | État |
 |---|---|---|---|
 | SV-00 | Inventaire du dépôt et état initial | Aucun | Terminé |
-| SV-01 | Navigation et premier écran | 00 | À valider |
-| SV-02 | Contact avec envoi direct | 00 | À valider |
+| SV-01 | Navigation et premier écran | 00 | Terminé |
+| SV-02 | Contact avec envoi direct | 00 | Terminé |
 | SV-03 | Accueil et interventions ponctuelles | 01 | À faire |
 | SV-04 | Réalisations et étude de cas SVL | 00 | À faire |
 | SV-05 | Offre Loc Vallis et calcul corrigé | 00 | À faire |
@@ -96,7 +96,7 @@ Remplacer SV-XX par l’identifiant choisi. Viser un commit cohérent par ticket
 - **SV-01** — Le logo carré occupe encore une place importante dans les bandeaux, surtout à 375 px. Harmoniser le menu et le premier écran, revoir le cadrage mobile du Ventoux et installer l’ancre Prestations prévue par le ticket.
 - **SV-02** — L’envoi dépend toujours d’un logiciel de messagerie. Le service d’envoi, la boîte destinataire et la réception restent à valider.
 - **SV-04 et SV-05** — Captures d’administration anonymisées à fournir. Les visuels lourds relevés dans l’inventaire restent à optimiser selon les pages concernées.
-- **SV-07** — Vérifier l’activation du HTTPS forcé et intégrer un contrôle complet du contraste à la recette. La vérification de restauration a porté sur la lisibilité des parcours aux deux largeurs testées.
+- **SV-07** — Rejouer les contrôles de publication et intégrer un contrôle complet du contraste à la recette. La vérification de restauration a porté sur la lisibilité des parcours aux deux largeurs testées.
 
 #### Décisions pour le contact
 
@@ -131,7 +131,7 @@ Actions — **Parlons de votre projet** vers Contact et **Découvrir mes réalis
 
 **État local —** Les six menus affichent `images/silicon-vallis-logo.webp` à 220 px sur mobile et 270 px sur ordinateur. Le WebP transparent de 600 × 198 px a été recadré à partir du fichier HD conservé et encodé sans perte après redimensionnement. Le premier écran affiche SILICON VALLIS au-dessus de la localisation et conserve sa composition. Sur mobile, le sommet du Ventoux apparaît au-dessus des textes et le voile s’assombrit derrière la copie. Les textes validés sont visibles dès le chargement. L’ancre `/#prestations` rejoint l’actuelle section Offres et pourra être reprise en SV-03. Les URL de « Qui suis-je ? » et les anciens liens de contact sont conservés.
 
-**Contrôles —** Chrome à 320, 375, 576, 768, 991, 992 et 1 440 px. Navigation commune sur les six pages, ouverture au clavier et focus visible sur mobile, ancre Prestations depuis l’accueil et une page interne, destinations des liens et absence de débordement horizontal. Les variantes `index.html`, l’ancre `#roi` et le préremplissage Contact ont été contrôlés en local avec des données fictives. Aucun test sur appareil physique ni en production. Logo chargé et dimensions vérifiées sur les six pages. Captures finales à 375 et 1 440 px dans `/tmp/silicon-vallis-sv01-final.zV6wfg/`. Validation graphique attendue sur [le serveur local](http://127.0.0.1:5173/).
+**Contrôles —** Chrome à 320, 375, 576, 768, 991, 992 et 1 440 px. Navigation commune sur les six pages, ouverture au clavier et focus visible sur mobile, ancre Prestations depuis l’accueil et une page interne, destinations des liens et absence de débordement horizontal. Les variantes `index.html`, l’ancre `#roi` et le préremplissage Contact ont été contrôlés en local avec des données fictives. Aucun test sur appareil physique ni en production. Logo chargé et dimensions vérifiées sur les six pages. Captures finales à 375 et 1 440 px dans `/tmp/silicon-vallis-sv01-final.zV6wfg/`. Version validée et publiée par la [PR #13](https://github.com/BnjAgri/silicon-vallis-site/pull/13).
 
 ### SV-02 — Permettre l’envoi direct d’une demande
 
@@ -157,12 +157,15 @@ Actions — **Parlons de votre projet** vers Contact et **Découvrir mes réalis
 - Le site reste sur GitHub Pages. Le script existant envoie uniquement les champs du formulaire à Formspree par HTTPS. Le courriel et le message sont obligatoires. Le nom et le téléphone sont facultatifs. L’activité des anciens liens Loc Vallis s’ajoute comme texte modifiable au message. La saisie est conservée en cas d’erreur. Le courriel public reste visible, y compris si JavaScript est désactivé.
 - L’URL publique `https://formspree.io/f/xyejpdye` fournie après création du formulaire est renseignée dans `contact/index.html`. La réception à l’adresse **Target Email** `contact@silicon-vallis.fr` a été confirmée par le commanditaire. L’identifiant de formulaire est public. Aucun identifiant d’administration ni secret n’entre dans le dépôt. L’envoi reste désactivé sans URL complète. [Configuration HTML](https://help.formspree.io/articles/building-your-form/building-an-html-form/) · [Destinataire](https://help.formspree.io/articles/form-and-project-settings/changing-a-form-email-address/).
 - Dans **Workflow**, configurer `email` en type Email obligatoire et `message` en type Text obligatoire, de longueur maximale 3 000 caractères. Vérifier la notification vers le destinataire et le champ Reply-To. Conserver le filtrage standard et le champ piège. En production, renseigner `silicon-vallis.fr` dans **Restrict to Domain**. Si un défi reCAPTCHA est imposé par le réglage choisi, vérifier sa compatibilité avec l’envoi asynchrone avant ouverture. [Restriction de domaine](https://help.formspree.io/articles/form-and-project-settings/restrict-to-domain/) · [Reply-To](https://help.formspree.io/articles/building-your-form/email-reply-to-address/) · [reCAPTCHA](https://help.formspree.io/articles/form-and-project-settings/recaptcha-settings/).
-- Avant ouverture au public, confirmer l’accord de traitement applicable au compte, la notice de confidentialité ajoutée aux mentions légales et le rythme de suppression des demandes dans Formspree et dans la messagerie. La fenêtre gratuite d’affichage de 30 jours implique de traiter les suppressions pendant cette fenêtre ou de convenir d’une procédure avec le prestataire. Vérifier le HTTPS forcé côté GitHub Pages. [Information des personnes](https://www.cnil.fr/fr/informer-les-personnes).
+- Pour le suivi du service, conserver l’accord de traitement applicable au compte, la notice de confidentialité ajoutée aux mentions légales et la procédure de suppression des demandes dans Formspree et dans la messagerie. La fenêtre gratuite d’affichage de 30 jours implique de traiter les suppressions pendant cette fenêtre ou de convenir d’une procédure avec le prestataire. Le HTTPS forcé est actif côté GitHub Pages. [Information des personnes](https://www.cnil.fr/fr/informer-les-personnes).
 - La confirmation à l’écran indique l’acceptation par le service. Au-delà du quota, Formspree peut enregistrer une demande sans notifier la boîte cible. Surveiller les alertes et la file **Over Limit**, puis retraiter les demandes lorsqu’il reste du quota. La réception réelle est confirmée par le commanditaire. Lors de la recette finale, vérifier le contenu reçu, les accents et la réponse au bon courriel. [Dépassement du quota](https://help.formspree.io/articles/form-and-project-settings/over-limit-submissions).
 
-**Recette locale simulée —** Chrome à 320, 375 et 1 440 px. Formulaire sans configuration, accès au courriel sans JavaScript, préremplissage Loc Vallis, validation de la saisie, attente, double envoi, réponse de succès, échecs HTTP et réseau et délai expiré. Les requêtes vers Formspree ont été bloquées pendant les simulations. Réception réelle confirmée par le commanditaire. Vérification du Reply-To et contrôles après publication à faire.
+**Recette locale simulée —** Chrome à 320, 375 et 1 440 px. Formulaire sans configuration, accès au courriel sans JavaScript, préremplissage Loc Vallis, validation de la saisie, attente, double envoi, réponse de succès, échecs HTTP et réseau et délai expiré. Les requêtes vers Formspree ont été bloquées pendant les simulations. Les contrôles de production sont consignés ci-dessous.
 
-**Retouches graphiques —** Contact reprend le fond sauge `#EDF1EC`, un formulaire blanc aux bordures gris-vert `#C6CEC5` et le bouton vert olive de la palette. Le hero Ventoux est plus court. Sur ordinateur, le formulaire occupe deux tiers de la largeur et l’encart Loc Vallis reste dans une colonne latérale allégée. Les changements de présentation sont limités à Contact. La validation graphique reste locale.
+**Retouches graphiques —** Contact reprend le fond sauge `#EDF1EC`, un formulaire blanc aux bordures gris-vert `#C6CEC5` et le bouton vert olive de la palette. Le hero Ventoux est plus court. Sur ordinateur, le formulaire occupe deux tiers de la largeur et l’encart Loc Vallis reste dans une colonne latérale allégée. Les changements de présentation sont limités à Contact. La présentation a été validée et publiée avec la charte définitive.
+
+**Recette en production —** Le déploiement GitHub Pages `bc6b5ce` est réussi. La page Contact répond en HTTPS avec un certificat valide. Le HTTPS forcé est actif et l’accès HTTP redirige en 301 vers HTTPS. À 375 et 1 440 px, le formulaire public est actif, utilise le point d’envoi Formspree attendu et préremplit correctement les demandes Loc Vallis avec des données fictives. Le commanditaire a confirmé la réception de messages réels sur `contact@silicon-vallis.fr`. Aucun nouvel envoi n’a été effectué pendant les contrôles de publication. Les en-têtes Reply-To et les accents du courriel reçu n’ont pas été contrôlés indépendamment. [Workflow GitHub Pages](https://github.com/BnjAgri/silicon-vallis-site/actions/runs/49855042952).
+
 
 ### SV-03 — Reconstruire l’accueil en six sections
 
@@ -308,9 +311,8 @@ Si l’économie après frais est nulle ou négative, afficher « L’investisse
 | Décision | Ticket | Solution en attendant |
 |---|---|---|
 | Logo définitif et portrait | 01, 06 | Identité textuelle et ressources existantes validées |
-| Numéro professionnel et réception du formulaire | 02 | Cible confirmée par le commanditaire. Vérifier la notification vers `contact@silicon-vallis.fr` lors de la recette |
+| Numéro professionnel et Reply-To | 07 | Réception confirmée à `contact@silicon-vallis.fr`. Vérifier l’adresse de réponse à la prochaine recette du parcours |
 | Activation de Formspree et traitement des demandes | 02 | Offre gratuite retenue. Renseigner l’URL publique après validation du compte et de la notice |
-| Redirection HTTP vers HTTPS | 07 | HTTPS répond. Vérifier la configuration et valider l’activation du HTTPS forcé avant publication |
 | Visuels d’administration diffusables | 04, 05 | Captures publiques et descriptions vérifiées |
 | Packs, coûts récurrents, calendriers et application mobile | 05 | Retirer les affirmations incertaines, confirmer avant publication |
 | Minimum de facturation et tarifs hors Loc Vallis | 03, 08 | Mention « sur devis » |
@@ -326,3 +328,4 @@ Si l’économie après frais est nulle ou négative, afficher « L’investisse
 | 16/12/2026 | SV-01 | Intégration du logo HD optimisé, signature SILICON VALLIS dans le premier écran et nouveau cadrage du Ventoux sur mobile | Recette Chrome de 320 à 1 440 px et captures à 375 et 1 440 px | Validation de SV-01 |
 | 16/12/2026 | SV-02 | Formspree gratuit retenu et formulaire intégré localement avec notice de confidentialité | Réponses simulées sur mobile et ordinateur. URL publique renseignée et réception réelle confirmée par le commanditaire. Reply-To à vérifier | Validation de SV-02 |
 | 16/12/2026 | SV-02 | Retouches visuelles isolées sur Contact, en conservant le parcours Formspree | Contrôles de rendu et de clavier de 320 à 1 440 px. Captures locales pour validation | Validation graphique de SV-02 |
+| 16/12/2026 | SV-01, SV-02 | Navigation, contact direct et charte définitive publiés par la [PR #13](https://github.com/BnjAgri/silicon-vallis-site/pull/13) | Six pages vérifiées à 375 et 1 440 px. HTTPS forcé et redirection 301 vérifiés. Réception Formspree confirmée par le commanditaire | SV-03 |
