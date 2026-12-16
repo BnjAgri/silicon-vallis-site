@@ -3,58 +3,91 @@
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // Pré-remplissage du formulaire de contact via query params.
-  // Exemple : /contact/?activity=g%C3%AEte&message=Je%20veux%20un%20devis
   const contactForm = document.querySelector("form[data-contact-form]");
 
   if (contactForm) {
     const params = new URLSearchParams(window.location.search);
+    const message = contactForm.elements.message;
+    const activity = params.get("activity")?.trim();
+    const draft = [activity && `Activité : ${activity}`, params.get("message")].filter(Boolean).join("\n\n");
+    if (draft && !message.value) message.value = draft.slice(0, message.maxLength);
 
-    const prefill = (name) => {
-      const value = params.get(name);
-      if (!value) return;
+    const fields = contactForm.querySelector("fieldset");
+    const submit = contactForm.querySelector('button[type="submit"]');
+    const status = document.querySelector("[data-contact-status]");
+    const endpoint = contactForm.action;
+    const configured = /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint);
 
-      const field = contactForm.querySelector(`[name='${name}']`);
-      if (!field) return;
-
-      // On ne remplit pas un champ deja saisi a la main.
-      if (field.value && field.value.trim().length > 0) return;
-
-      field.value = value;
+    const showStatus = (text, tone) => {
+      status.textContent = text;
+      status.classList.remove("text-danger", "text-success");
+      if (tone) status.classList.add(tone);
     };
 
-    prefill("name");
-    prefill("email");
-    prefill("activity");
-    prefill("message");
+    message.addEventListener("input", () => message.setCustomValidity(""));
 
-    contactForm.addEventListener("submit", (event) => {
+    contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (!configured || fields.disabled) return;
 
-      const getValue = (fieldName) => {
-        const field = contactForm.querySelector(`[name='${fieldName}']`);
-        if (!field) return "";
-        return String(field.value || "").trim();
-      };
+      if (!message.value.trim()) {
+        message.setCustomValidity("Décrivez votre demande avant de l’envoyer.");
+        message.reportValidity();
+        return;
+      }
 
-      const subject = "Silicon Vallis - Prise de contact";
+      const data = new FormData(contactForm);
+      data.set("message", message.value.trim());
+      if (data.get("_gotcha")) {
+        showStatus("Le formulaire ne peut pas être envoyé. Vous pouvez me contacter par courriel.", "text-danger");
+        status.focus();
+        return;
+      }
 
-      const bodyLines = [
-        "Bonjour,",
-        "",
-        `Nom : ${getValue("name")}`,
-        `Email : ${getValue("email")}`,
-        `Activité : ${getValue("activity")}`,
-        "",
-        "Message :",
-        getValue("message"),
-      ];
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 15000);
+      fields.disabled = true;
+      showStatus("Envoi en cours…");
 
-      const body = bodyLines.join("\n");
-      const mailto = `mailto:contact@silicon-vallis.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: data,
+          redirect: "error",
+          signal: controller.signal,
+        });
 
-      window.location.href = mailto;
+        if (response.status >= 500) throw new Error("Service indisponible");
+
+        if (!response.ok) {
+          const error = response.status === 429
+            ? "Le formulaire reçoit trop de demandes. Réessayez plus tard ou écrivez-moi par courriel."
+            : "Le formulaire a refusé la demande. Vérifiez le courriel et le message, ou écrivez-moi par courriel.";
+          showStatus(error, "text-danger");
+        } else {
+          const result = await response.json();
+          // Formspree renvoie un lien de confirmation dans le résultat accepté.
+          if ((result?.ok !== true && typeof result?.next !== "string") || result.error || result.errors?.length) {
+            throw new Error("Réponse de confirmation absente");
+          }
+
+          contactForm.reset();
+          showStatus("Merci, votre demande a été envoyée.", "text-success");
+        }
+      } catch {
+        showStatus("Impossible de confirmer l’envoi. Votre saisie est conservée. Vous pouvez me contacter par courriel.", "text-danger");
+      } finally {
+        window.clearTimeout(timeout);
+        fields.disabled = false;
+        status.focus();
+      }
     });
+
+    if (configured) {
+      submit.disabled = false;
+      showStatus("");
+    }
   }
 
   // Active l'etat "scroll" de la navbar sticky.
@@ -63,6 +96,13 @@
   const siteHeader = document.querySelector(".js-site-header");
 
   if (siteHeader) {
+    const menuToggle = siteHeader.querySelector(".navbar-toggler");
+    const prestationsLink = siteHeader.querySelector('a[href$="#prestations"]');
+
+    prestationsLink?.addEventListener("click", () => {
+      if (menuToggle?.getAttribute("aria-expanded") === "true") menuToggle.click();
+    });
+
     const updateHeaderState = () => {
       const isScrolled = window.scrollY > 12;
       siteHeader.classList.toggle("is-scrolled", isScrolled);

@@ -3,7 +3,7 @@
   "short_name": "Silicon Vallis",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6e8cf",
+  "background_color": "#f4f0e7",
   "theme_color": "#23324d",
   "icons": [
     {
