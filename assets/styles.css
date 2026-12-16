@@ -18,13 +18,13 @@
   --sv-ink: #23324d;
   --sv-olive: #4f7b5a;
   --sv-terracotta: #d87a5c;
-  --sv-sand: #f6e8cf;
+  --sv-sand: #f4f0e7;
   --sv-card-bg: #fffdf8;
 
   --sv-ink-rgb: 35, 50, 77;
   --sv-olive-rgb: 79, 123, 90;
   --sv-terracotta-rgb: 216, 122, 92;
-  --sv-sand-rgb: 246, 232, 207;
+  --sv-sand-rgb: 244, 240, 231;
 
   --bs-primary: var(--sv-ink);
   --bs-primary-rgb: var(--sv-ink-rgb);
@@ -163,18 +163,18 @@ h2 {
 .navbar-lewagon .nav-link.nav-contact {
   padding-inline: 1rem;
   border-radius: 0.5rem;
-  background: var(--sv-ink);
+  background: var(--sv-olive);
   color: #fff;
   font-weight: 600;
 }
 
-.navbar-lewagon .nav-contact:is(:hover, :focus-visible, .active) {
-  background: var(--sv-olive);
+.navbar-lewagon .nav-link.nav-contact:is(:hover, :focus-visible) {
+  background: var(--sv-ink);
   color: #fff;
 }
 
 .navbar-lewagon .nav-contact.active::after {
-  content: none;
+  background: var(--sv-sand);
 }
 
 .navbar-lewagon :is(a, button):focus-visible {
@@ -562,17 +562,28 @@ h2 {
   background: rgba(255, 255, 255, 0.14);
 }
 
-.btn-gradient {
-  color: #fff;
-  padding: 10px 18px;
-  border-radius: 8px;
-  border: 0;
-  background-image: linear-gradient(135deg, var(--bs-primary), var(--bs-info));
+.btn-contact {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--sv-olive);
+  --bs-btn-border-color: var(--sv-olive);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--sv-ink);
+  --bs-btn-hover-border-color: var(--sv-ink);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--sv-ink);
+  --bs-btn-active-border-color: var(--sv-ink);
 }
 
-.btn-gradient:hover {
-  color: #fff;
-  filter: brightness(0.98);
+.btn-contact:not(.btn-flat) {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+}
+
+.btn-contact:focus-visible {
+  outline: 2px solid var(--sv-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--sv-sand);
 }
 
 /* ===============
@@ -619,13 +630,25 @@ h2 {
   line-height: 1.6;
 }
 
+.sv-illustration-frame {
+  padding: clamp(0.625rem, 2vw, 1.125rem);
+  border-radius: 12px;
+  border: 2px dashed rgba(var(--sv-olive-rgb), 0.36);
+}
+
+.sv-illustration-frame img {
+  border-radius: 6px;
+}
+
+a.sv-illustration-frame:focus-visible {
+  outline: 2px solid var(--sv-ink);
+  outline-offset: 3px;
+}
+
 .image-placeholder {
   display: grid;
   place-items: center;
   min-height: 240px;
-  padding: 18px;
-  border-radius: 12px;
-  border: 2px dashed rgba(var(--sv-ink-rgb), 0.28);
   background: rgba(var(--sv-sand-rgb), 0.55);
   color: rgba(var(--sv-ink-rgb), 0.75);
   text-align: center;

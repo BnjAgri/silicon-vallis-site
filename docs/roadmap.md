@@ -21,7 +21,8 @@ Obtenir des demandes qualifiées pour Loc Vallis et des missions de développeme
 
 - Conserver l’architecture et les conventions du dépôt. Réutiliser les composants, styles et outils disponibles. Éviter une migration de framework, un CMS ou une base de données pour cette refonte.
 - Écrire à la première personne, vouvoyer le lecteur. Employer « on » dans la signature. Remplacer le jargon commercial et technique par des actions observables.
-- Conserver le Ventoux, le bleu foncé, le beige et le vert. Alterner photographies, captures et textes. Réserver les cartes aux trois prestations.
+- Conserver le Ventoux, le bleu encre et le vert olive. Le beige minéral `#f4f0e7` est validé pour les fonds. Les cartes conservent le blanc chaud `#fffdf8`. Le sauge de la section Contact est conservé. Les actions principales de contact utilisent le vert olive uni.
+- Le cadre arrondi à pointillés olive est validé pour les grandes illustrations et captures. Laisser 24 px entre le cadre et le contenu qui le suit dans le même bloc, en tenant compte des gouttières existantes. Exclure les photos de bandeau, les logos, les pictogrammes et les petites images intégrées aux cartes. Alterner photographies, captures et textes. Réserver les cartes aux trois prestations.
 - Conserver les URL publiques et les liens entrants, y compris les ancres et les anciens liens de contact. Vérifier les chemins dans le dépôt avant de modifier les fichiers.
 - Distinguer une réalisation livrée, un exemple de besoin et une option sur devis. Ne publier aucun résultat commercial, prix, délai, témoignage ou numéro inventé.
 - Le périmètre concerne le site Silicon Vallis. Les applications Loc Vallis et SVL servent de références. Aucune modification de leur code ni de leurs données.
