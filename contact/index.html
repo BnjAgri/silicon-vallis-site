@@ -99,99 +99,66 @@
 		</header>
 
 		<main id="contenu">
-			<!-- BANNER -->
-			<section class="banner sv-hero" style="background-image: linear-gradient(rgba(var(--sv-ink-rgb),0.55), rgba(var(--sv-ink-rgb),0.55)), url('../images/ventoux-banner.png');">
+			<section class="banner sv-contact-hero" style="background-image: linear-gradient(rgba(var(--sv-ink-rgb),0.70), rgba(var(--sv-ink-rgb),0.70)), url('../images/ventoux-banner.png');">
 				<div class="container">
-					<div class="row align-items-center g-4">
-						<div class="col-lg-9">
-							<h1 class="sv-reveal--hero">Contact</h1>
-							<p class="sv-reveal--hero">Décrivez votre activité et votre priorité : je vous réponds simplement.</p>
-							<div class="d-flex gap-2 flex-wrap sv-reveal--hero">
-								<a class="btn btn-flat btn-lg" href="#formulaire"><i class="bi bi-send sv-btn-icon" aria-hidden="true"></i>Préparer mon message</a>
-								<a class="btn btn-ghost btn-lg" href="mailto:contact@silicon-vallis.fr"><i class="bi bi-envelope sv-btn-icon" aria-hidden="true"></i>contact@silicon-vallis.fr</a>
-							</div>
-						</div>
-					</div>
+					<h1>Parlons de votre projet</h1>
+					<p class="mb-3">Quelques lignes suffisent pour commencer.</p>
+					<a class="btn btn-ghost text-break" href="mailto:contact@silicon-vallis.fr">contact@silicon-vallis.fr</a>
 				</div>
 			</section>
 
-			<!-- FORMULAIRE -->
-			<section class="py-5" id="formulaire">
+			<section class="sv-contact-section py-4 py-lg-5" id="formulaire" aria-label="Formulaire de contact">
 				<div class="container">
 					<div class="row g-4">
-						<div class="col-lg-5">
-							<div class="card h-100">
+						<div class="col-lg-8">
+							<div class="card sv-contact-card">
 								<div class="card-body">
-									<h2 class="h5">Faisons connaissance</h2>
-									<ul class="mb-0">
-										<li>Votre activité (TPE locale, gîte, chambre d’hôtes, indépendant…)</li>
-										<li>Votre priorité (contacts, réservation en direct, clarté de l’offre…)</li>
-										<li>Votre délai (même approximatif)</li>
-										<li>Votre budget (même une fourchette) ?</li>
-									</ul>
-									<hr />
-									<p class="text-secondary mb-0">
-										Vous êtes un gîte / hébergement ?
-										<a
-											href="./index.html?activity=G%C3%AEte%20/%20h%C3%A9bergement&message=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20Loc%20Vallis%20(et%20obtenir%20un%20devis).">
-											Pré-remplir pour Loc Vallis
-										</a>.
-									</p>
-								</div>
-							</div>
-						</div>
-
-						<div class="col-lg-7">
-							<div class="card shadow-sm">
-								<div class="card-body">
-									<h2 class="h5">Contact</h2>
-									<p class="text-secondary">
-										Ce formulaire prépare un email (dans votre client mail). Vous n’avez plus qu’à l’envoyer.
-										Si besoin : <a href="mailto:contact@silicon-vallis.fr">contact@silicon-vallis.fr</a>.
-									</p>
-
-
-									<form
-										data-contact-form
-										action="mailto:contact@silicon-vallis.fr?subject=Silicon%20Vallis%20-%20Prise%20de%20contact"
-										method="post"
-										enctype="text/plain">
-										<div class="row g-3">
-											<div class="col-md-6">
-												<label class="form-label" for="name">Nom</label>
-												<input class="form-control" id="name" name="name" autocomplete="name" required />
+									<form data-contact-form action="https://formspree.io/f/xyejpdye" method="post">
+										<fieldset class="row g-3">
+											<div class="col-md-4">
+												<label class="form-label" for="name">Nom (facultatif)</label>
+												<input class="form-control" id="name" name="name" autocomplete="name" maxlength="120" />
 											</div>
-											<div class="col-md-6">
-												<label class="form-label" for="email">Email</label>
-												<input class="form-control" id="email" name="email" type="email" autocomplete="email" required />
+											<div class="col-md-4">
+												<label class="form-label" for="email">Courriel</label>
+												<input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="254" required />
+											</div>
+											<div class="col-md-4">
+												<label class="form-label" for="phone">Téléphone (facultatif)</label>
+												<input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" />
 											</div>
 											<div class="col-12">
-												<label class="form-label" for="activity">Activité</label>
-												<input
-													class="form-control"
-													id="activity"
-													name="activity"
-													placeholder="Ex : gîte, chambre d’hôtes, producteur, artisan…"
-													required />
+												<label class="form-label" for="message">Que souhaitez-vous faire ?</label>
+												<textarea class="form-control" id="message" name="message" rows="6" maxlength="3000" required></textarea>
+											</div>
+											<div hidden>
+												<label for="contact-website">Laissez ce champ vide</label>
+												<input id="contact-website" name="_gotcha" tabindex="-1" autocomplete="off" />
 											</div>
 											<div class="col-12">
-												<label class="form-label" for="message">Message</label>
-												<textarea
-													class="form-control"
-													id="message"
-													name="message"
-													rows="6"
-													placeholder="Votre besoin, votre délai, votre budget (même une fourchette)…"
-													required></textarea>
+												<p class="small text-secondary mb-2">
+													J’utilise vos coordonnées et votre message pour répondre à votre demande. Le courriel et le message sont obligatoires.
+													<a href="../mentions-legales/#confidentialite-contact">Confidentialité du formulaire</a>
+												</p>
+												<button class="btn btn-flat sv-contact-submit" type="submit" disabled>Envoyer ma demande</button>
 											</div>
-											<div class="col-12 d-flex gap-2 flex-wrap">
-												<button class="btn btn-flat btn-lg" type="submit"><i class="bi bi-send sv-btn-icon" aria-hidden="true"></i>Préparer mon message</button>
-											</div>
-										</div>
+										</fieldset>
 									</form>
+									<p class="mb-0" data-contact-status role="status" tabindex="-1">
+										L’envoi par formulaire est indisponible. Vous pouvez me contacter par courriel.
+									</p>
 								</div>
 							</div>
 						</div>
+						<aside class="col-lg-4">
+							<div class="sv-contact-aside py-2 ps-3">
+								<h2 class="h5">Vous avez un gîte ou un hébergement ?</h2>
+								<p class="mb-0">
+									<a href="./index.html?activity=G%C3%AEte%20/%20h%C3%A9bergement&message=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20Loc%20Vallis%20(et%20obtenir%20un%20devis).#formulaire">
+										Préremplir pour Loc Vallis</a>.
+								</p>
+							</div>
+						</aside>
 					</div>
 				</div>
 			</section>

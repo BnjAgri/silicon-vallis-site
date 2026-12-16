@@ -2,7 +2,7 @@
 
 Version initiale du 16 décembre 2026 · [Site public](https://silicon-vallis.fr/) · Emplacement prévu `docs/roadmap.md`
 
-**Prochain jalon — Validation graphique de SV-01.** Examiner la navigation et le premier écran sur le serveur local avant le commit. Le choix du service et la validation de la boîte de réception restent à faire pour SV-02.
+**Prochain jalon — Validation de SV-02 avant commit.** La réception dans la boîte de contact est confirmée. Vérifier le Reply-To lors de la recette finale.
 
 ## 1. Objectif et décisions de départ
 
@@ -34,7 +34,7 @@ Tenir ce tableau à jour dans le même changement que le ticket. États possible
 |---|---|---|---|
 | SV-00 | Inventaire du dépôt et état initial | Aucun | Terminé |
 | SV-01 | Navigation et premier écran | 00 | À valider |
-| SV-02 | Contact avec envoi direct | 00 | À faire |
+| SV-02 | Contact avec envoi direct | 00 | À valider |
 | SV-03 | Accueil et interventions ponctuelles | 01 | À faire |
 | SV-04 | Réalisations et étude de cas SVL | 00 | À faire |
 | SV-05 | Offre Loc Vallis et calcul corrigé | 00 | À faire |
@@ -105,7 +105,7 @@ Remplacer SV-XX par l’identifiant choisi. Viser un commit cohérent par ticket
 | Conserver GitHub Pages et déployer un endpoint indépendant | Par exemple, une fonction séparée sur Cloudflare peut valider la demande et appeler un service transactionnel. Prévoir validation serveur, limitation de débit, configuration d’origine, secrets côté serveur et suivi de la réception. Le quota de la fonction et le coût de l’envoi sont distincts. Aucun endpoint réutilisable n’a été identifié dans ce dépôt. [Tarification Cloudflare Workers](https://developers.cloudflare.com/workers/platform/pricing/). |
 | Changer d’hébergeur pour une fonction de formulaire intégrée | Possible avec Netlify Forms. Implique une migration de la publication et du domaine, ainsi que la vérification des quotas de l’offre choisie. À envisager si le changement d’hébergement est décidé. [Documentation Netlify Forms](https://docs.netlify.com/manage/forms/setup/). |
 
-**Décision à prendre pour SV-02** — Valider le service, la boîte destinataire et la politique de traitement des demandes. Le scénario le plus simple à évaluer avec l’hébergement actuel est un service de formulaire externe. La réception réelle, la possibilité de répondre au prospect et le comportement aux limites du service restent à tester avec des données fictives et un envoi autorisé. Aucun blocage pour SV-01. Confirmer l’activation du HTTPS forcé avant la publication SV-07.
+**Suite de l’inventaire** — Voir SV-02 pour le choix du prestataire, la configuration et la recette de réception.
 
 ### SV-01 — Navigation et premier écran
 
@@ -134,13 +134,34 @@ Actions — **Parlons de votre projet** vers Contact et **Découvrir mes réalis
 
 ### SV-02 — Permettre l’envoi direct d’une demande
 
-- [ ] Remplacer le formulaire qui ouvre un logiciel de messagerie. Privilégier la fonction de formulaire de l’hébergeur si elle existe. Sinon évaluer un service compatible avec le site statique ou un traitement serveur minimal déjà disponible. Documenter coût, destinataire, données transmises et limites avant activation.
-- [ ] Afficher « Parlons de votre projet » et « Quelques lignes suffisent pour commencer. » Garder nom, courriel, téléphone facultatif et « Que souhaitez-vous faire ? ». Exiger au minimum un courriel valide et un message. Retirer budget et délai du premier échange.
-- [ ] Accepter les anciens paramètres `activity` et `message` comme texte modifiable. Préserver la saisie manuelle. Pour les nouveaux liens, préférer un sujet court prédéfini. Ne pas placer les coordonnées du prospect dans une URL.
-- [ ] Afficher **Envoyer ma demande**, un état d’attente, une confirmation après acceptation effective et une erreur compréhensible sans perte de saisie. Prévenir les doubles envois. Prévoir validation côté service et protection antispam proportionnée.
-- [ ] Garder contact@silicon-vallis.fr visible et copiable. Ajouter un lien téléphonique uniquement avec un numéro professionnel confirmé. Vérifier la notice de confidentialité selon le traitement retenu. Aucun secret côté navigateur.
+- [x] Remplacer le formulaire qui ouvre un logiciel de messagerie. Privilégier la fonction de formulaire de l’hébergeur si elle existe. Sinon évaluer un service compatible avec le site statique ou un traitement serveur minimal déjà disponible. Documenter coût, destinataire, données transmises et limites avant activation.
+- [x] Afficher « Parlons de votre projet » et « Quelques lignes suffisent pour commencer. » Garder nom, courriel, téléphone facultatif et « Que souhaitez-vous faire ? ». Exiger au minimum un courriel valide et un message. Retirer budget et délai du premier échange.
+- [x] Accepter les anciens paramètres `activity` et `message` comme texte modifiable. Préserver la saisie manuelle. Pour les nouveaux liens, préférer un sujet court prédéfini. Ne pas placer les coordonnées du prospect dans une URL.
+- [x] Afficher **Envoyer ma demande**, un état d’attente, une confirmation après acceptation effective et une erreur compréhensible sans perte de saisie. Prévenir les doubles envois. Préparer la validation côté service et la protection antispam proportionnée.
+- [x] Garder contact@silicon-vallis.fr visible et copiable. Ajouter un lien téléphonique uniquement avec un numéro professionnel confirmé. Vérifier la notice de confidentialité selon le traitement retenu. Aucun secret côté navigateur.
 
 **Recette** — Tester sans messagerie installée, champs invalides, échec réseau, double clic, accents et préremplissage Loc Vallis. Utiliser des données fictives en test. Lors d’un essai autorisé vers la boîte de Benjamin, contrôler réception, contenu et possibilité de répondre au prospect. Distinguer acceptation technique et réception en boîte. Consigner ce qui reste à vérifier.
+
+#### Comparatif des offres gratuites
+
+| Service | Quota et antispam | Données et décision |
+|---|---|---|
+| Formspree | 50 demandes par mois, deux adresses de notification liées. Filtrage standard, champ piège, restriction de domaine et validation des champs dans Workflow. | **Retenu.** Quota renouvelé, aucune dépendance ajoutée et validation serveur configurable sur la formule gratuite. Formspree stocke les demandes et les transmet à la boîte cible. La consultation gratuite des 30 derniers jours ne vaut pas effacement. Traitement possible aux États-Unis. Formspree déclare utiliser des clauses contractuelles types. [Quotas](https://help.formspree.io/articles/account-management/account-limits/) · [Antispam](https://help.formspree.io/articles/troubleshooting/how-to-prevent-spam) · [Validation](https://help.formspree.io/articles/building-your-form/getting-started-with-workflow) · [Confidentialité](https://formspree.io/legal/privacy-policy/) · [Sécurité et transferts](https://formspree.io/security/). |
+| Web3Forms | 250 demandes par mois, protection serveur, champ piège et hCaptcha. Restriction par domaine payante. | Alternative si le volume dépasse 50 demandes par mois. La politique de confidentialité actuelle décrit un stockage jusqu’à trois ans, avec une durée plus courte possible ou une suppression anticipée, et un accord de traitement avec garanties pour les transferts. La fenêtre de consultation gratuite de 30 jours est distincte. [Tarifs et protections](https://web3forms.com/pricing) · [Confidentialité et accord de traitement](https://web3forms.com/privacy). |
+| Formspark | 250 demandes gratuites au total, puis achat de crédits. Filtrage standard, champ piège et restriction de domaine. | Accord de sous-traitance public, stockage en Irlande et en Allemagne, certains sous-traitants hors EEE. Le quota initial ne se renouvelle pas. [Tarifs](https://www.formspark.io/pricing/) · [Antispam](https://documentation.formspark.io/setup/spam-protection.html) · [Confidentialité](https://formspark.io/legal/privacy-policy/) · [Accord de traitement](https://www.formspark.io/legal/dpa/). |
+| FormSubmit | Soumissions annoncées illimitées, activation du destinataire, reCAPTCHA et champ piège. | Archivage annoncé de 30 jours. Les documents officiels consultés donnent moins de détails sur le contrat de sous-traitance et le lieu de traitement. [Offre et protections](https://formsubmit.co/documentation) · [Confidentialité](https://formsubmit.co/privacy.pdf). |
+
+#### Intégration et activation
+
+- Le site reste sur GitHub Pages. Le script existant envoie uniquement les champs du formulaire à Formspree par HTTPS. Le courriel et le message sont obligatoires. Le nom et le téléphone sont facultatifs. L’activité des anciens liens Loc Vallis s’ajoute comme texte modifiable au message. La saisie est conservée en cas d’erreur. Le courriel public reste visible, y compris si JavaScript est désactivé.
+- L’URL publique `https://formspree.io/f/xyejpdye` fournie après création du formulaire est renseignée dans `contact/index.html`. La réception à l’adresse **Target Email** `contact@silicon-vallis.fr` a été confirmée par le commanditaire. L’identifiant de formulaire est public. Aucun identifiant d’administration ni secret n’entre dans le dépôt. L’envoi reste désactivé sans URL complète. [Configuration HTML](https://help.formspree.io/articles/building-your-form/building-an-html-form/) · [Destinataire](https://help.formspree.io/articles/form-and-project-settings/changing-a-form-email-address/).
+- Dans **Workflow**, configurer `email` en type Email obligatoire et `message` en type Text obligatoire, de longueur maximale 3 000 caractères. Vérifier la notification vers le destinataire et le champ Reply-To. Conserver le filtrage standard et le champ piège. En production, renseigner `silicon-vallis.fr` dans **Restrict to Domain**. Si un défi reCAPTCHA est imposé par le réglage choisi, vérifier sa compatibilité avec l’envoi asynchrone avant ouverture. [Restriction de domaine](https://help.formspree.io/articles/form-and-project-settings/restrict-to-domain/) · [Reply-To](https://help.formspree.io/articles/building-your-form/email-reply-to-address/) · [reCAPTCHA](https://help.formspree.io/articles/form-and-project-settings/recaptcha-settings/).
+- Avant ouverture au public, confirmer l’accord de traitement applicable au compte, la notice de confidentialité ajoutée aux mentions légales et le rythme de suppression des demandes dans Formspree et dans la messagerie. La fenêtre gratuite d’affichage de 30 jours implique de traiter les suppressions pendant cette fenêtre ou de convenir d’une procédure avec le prestataire. Vérifier le HTTPS forcé côté GitHub Pages. [Information des personnes](https://www.cnil.fr/fr/informer-les-personnes).
+- La confirmation à l’écran indique l’acceptation par le service. Au-delà du quota, Formspree peut enregistrer une demande sans notifier la boîte cible. Surveiller les alertes et la file **Over Limit**, puis retraiter les demandes lorsqu’il reste du quota. La réception réelle est confirmée par le commanditaire. Lors de la recette finale, vérifier le contenu reçu, les accents et la réponse au bon courriel. [Dépassement du quota](https://help.formspree.io/articles/form-and-project-settings/over-limit-submissions).
+
+**Recette locale simulée —** Chrome à 320, 375 et 1 440 px. Formulaire sans configuration, accès au courriel sans JavaScript, préremplissage Loc Vallis, validation de la saisie, attente, double envoi, réponse de succès, échecs HTTP et réseau et délai expiré. Les requêtes vers Formspree ont été bloquées pendant les simulations. Réception réelle confirmée par le commanditaire. Vérification du Reply-To et contrôles après publication à faire.
+
+**Retouches graphiques —** Contact reprend le fond sauge `#EDF1EC`, un formulaire blanc aux bordures gris-vert `#C6CEC5` et le bouton vert olive de la palette. Le hero Ventoux est plus court. Sur ordinateur, le formulaire occupe deux tiers de la largeur et l’encart Loc Vallis reste dans une colonne latérale allégée. Les changements de présentation sont limités à Contact. La validation graphique reste locale.
 
 ### SV-03 — Reconstruire l’accueil en six sections
 
@@ -286,8 +307,8 @@ Si l’économie après frais est nulle ou négative, afficher « L’investisse
 | Décision | Ticket | Solution en attendant |
 |---|---|---|
 | Logo définitif et portrait | 01, 06 | Identité textuelle et ressources existantes validées |
-| Numéro professionnel et destinataire du formulaire | 02 | Conserver le courriel public, ne pas inventer de numéro |
-| Service d’envoi, quotas et traitement des demandes | 02 | GitHub Pages confirmé. Garder le lien courriel pendant le choix du service |
+| Numéro professionnel et réception du formulaire | 02 | Cible confirmée par le commanditaire. Vérifier la notification vers `contact@silicon-vallis.fr` lors de la recette |
+| Activation de Formspree et traitement des demandes | 02 | Offre gratuite retenue. Renseigner l’URL publique après validation du compte et de la notice |
 | Redirection HTTP vers HTTPS | 07 | HTTPS répond. Vérifier la configuration et valider l’activation du HTTPS forcé avant publication |
 | Visuels d’administration diffusables | 04, 05 | Captures publiques et descriptions vérifiées |
 | Packs, coûts récurrents, calendriers et application mobile | 05 | Retirer les affirmations incertaines, confirmer avant publication |
@@ -302,3 +323,5 @@ Si l’économie après frais est nulle ou négative, afficher « L’investisse
 | 16/12/2026 | SV-00 | Incident de production corrigé par la [PR #12](https://github.com/BnjAgri/silicon-vallis-site/pull/12), puis intégration de `main` à `new_UI` | Déploiement `915e1f6` vérifié, fichiers publics identiques et parcours contrôlés à 375 et 1 440 px. Défauts résiduels consignés | SV-01 |
 | 16/12/2026 | SV-01 | Navigation commune, marque horizontale et premier écran Ventoux sur `new_UI` | Recette Chrome locale de 320 à 1 440 px, validation graphique en attente | Validation de SV-01 |
 | 16/12/2026 | SV-01 | Intégration du logo HD optimisé, signature SILICON VALLIS dans le premier écran et nouveau cadrage du Ventoux sur mobile | Recette Chrome de 320 à 1 440 px et captures à 375 et 1 440 px | Validation de SV-01 |
+| 16/12/2026 | SV-02 | Formspree gratuit retenu et formulaire intégré localement avec notice de confidentialité | Réponses simulées sur mobile et ordinateur. URL publique renseignée et réception réelle confirmée par le commanditaire. Reply-To à vérifier | Validation de SV-02 |
+| 16/12/2026 | SV-02 | Retouches visuelles isolées sur Contact, en conservant le parcours Formspree | Contrôles de rendu et de clavier de 320 à 1 440 px. Captures locales pour validation | Validation graphique de SV-02 |

@@ -334,8 +334,72 @@ h2 {
   outline-offset: 3px;
 }
 
-#prestations {
+#prestations,
+#formulaire,
+#confidentialite-contact {
   scroll-margin-top: 7rem;
+}
+
+.banner.sv-contact-hero {
+  padding-block: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.sv-contact-hero a:focus-visible {
+  outline: 2px solid var(--sv-sand);
+  outline-offset: 3px;
+}
+
+.sv-contact-section {
+  --sv-contact-border: #c6cec5;
+  background-color: #edf1ec;
+}
+
+.sv-contact-card,
+.sv-contact-card .form-control {
+  background-color: #fff;
+  border-color: var(--sv-contact-border);
+}
+
+.sv-contact-card .card-body {
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+
+.sv-contact-card .form-control:focus {
+  border-color: var(--sv-olive);
+  box-shadow: none;
+}
+
+.sv-contact-card .form-control:user-invalid {
+  border-color: var(--bs-danger-text-emphasis);
+}
+
+.sv-contact-card .form-control:required:user-valid {
+  border-color: var(--sv-olive);
+}
+
+.sv-contact-section :is(a, button, .form-control):focus-visible {
+  outline: 2px solid var(--sv-ink);
+  outline-offset: 3px;
+}
+
+.sv-contact-card .sv-contact-submit {
+  --bs-btn-bg: var(--sv-olive);
+  --bs-btn-border-color: var(--sv-olive);
+  --bs-btn-hover-bg: var(--sv-ink);
+  --bs-btn-hover-border-color: var(--sv-ink);
+  font-weight: 600;
+}
+
+.sv-contact-aside {
+  border-inline-start: 1px solid var(--sv-olive);
+}
+
+.sv-contact-aside h2 {
+  text-wrap: balance;
+}
+
+.sv-contact-card [data-contact-status]:not(:empty) {
+  margin-top: 1rem;
 }
 
 @media (max-width: 991.98px) {
